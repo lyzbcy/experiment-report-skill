@@ -10,9 +10,35 @@
 ## 定稿和验收
 
 1. 排版完成后，用可用的 Word 兼容排版工具更新整个目录域及相关页码域并保存。关闭重开，确认目录已有可见条目、页码和可用链接，抽查首尾章及分页变化处。有跨节页码重启时，检查空白页和奇偶页设置。
-2. 参考同一份定稿数据导出 PDF，用于正式提交。优先从终版 Word 导出。如果 PDF 独立排版，按 PDF 自己的实际分页生成并复核目录。检查无试用水印和缺字，图注与图在一起。将 Markdown、Word、PDF 与截图和运行结果交叉核对。
+2. 参考同一份定稿数据导出 PDF，用于正式提交。优先从终版 Word 导出。如果 PDF 独立排版，按 PDF 自己的实际分页生成并复核目录。渲染实际提交 PDF 检查无水印、中文笔画、页首尾和图注。文本能抽取时仍要看渲染效果。遇到 PDF 中文缺字、空白或重排时，参照[中文 PDF 的字体与分页](#中文-pdf-的字体与分页)。将 Markdown、Word、PDF 与截图和运行结果交叉核对。
 3. 按平台要求打包。平台要求源代码和报告一起提交时，保留源码、运行材料和 PDF，按要求命名。交付时提供可直接打开的 PDF，Word 和 Markdown 用于后续编辑。
 4. 若排版工具只能生成带试用水印的预览，预览仅供内部验收。无法完成目录更新或无水印 PDF 时，明确该环节待完成。
+
+## 中文 PDF 的字体与分页
+
+1. 先渲染实际提交 PDF 的封面、中文密集正文、图表与所有分页。复制文字或抽取文本只能检查字符映射。字体缺失时仍可能抽取到正确字串，视觉上却是空白或方框。
+2. 在使用 Fontconfig 的无界面 LibreOffice 中，仅针对本次导出指定可用字体。macOS 可用下列作业目录内的最小配置，Linux 按实际字体目录与字体族修改。正文与标题按模板选择所需中西文字体，不能仅更换英文字体。
+
+```xml
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <dir>/System/Library/Fonts</dir>
+  <dir>/System/Library/Fonts/Supplemental</dir>
+  <cachedir prefix="xdg">fontconfig</cachedir>
+  <alias><family>宋体</family><prefer><family>Songti SC</family></prefer></alias>
+  <alias><family>黑体</family><prefer><family>Heiti SC</family></prefer></alias>
+</fontconfig>
+```
+
+```sh
+FONTCONFIG_FILE="$PWD/fonts.conf" XDG_CACHE_HOME="$PWD/.font-cache" \
+  soffice "-env:UserInstallation=file://$PWD/.lo-profile" --headless \
+  --convert-to pdf --outdir rendered report.docx
+```
+
+3. 字体恢复后重新核对实际分页。字体度量会改变行高和段落高度。若学校模板允许，可调整空段、段前段后、行距或页面余量。检查封面字段是否在同页、标题与首段是否分离，以及表格或图注是否因手工分页被挤到孤页。
+4. 在压缩包完成后核对包内报告、要求的源文件、文件命名和大小。回读作业的提交时间与下载入口。若平台重命名下载件，以内容校验和各自的作业状态证明文件对应关系。
 
 ## 长篇综述的补充验收
 
